@@ -25,7 +25,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label="Basculer entre le mode clair et le mode sombre"
       className={cn(
-        "focus-ring inline-flex size-10 items-center justify-center rounded-sm text-foreground transition-colors duration-200 ease-soft hover:text-accent",
+        "inline-flex size-10 items-center justify-center rounded-sm text-foreground transition-colors duration-200 ease-soft hover:text-accent",
         className,
       )}
     >

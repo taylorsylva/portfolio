@@ -42,7 +42,7 @@ export function Navbar({ brand, links }: NavbarProps) {
 
       <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-border bg-background/85 backdrop-blur-md">
         <Container className="flex h-full items-center justify-between">
-          <Link href="/" className="focus-ring font-serif text-2xl leading-none">
+          <Link href="/" className="font-serif text-2xl leading-none">
             {brand}
           </Link>
 
@@ -52,7 +52,7 @@ export function Navbar({ brand, links }: NavbarProps) {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="focus-ring label-mono text-muted-foreground transition-colors duration-200 ease-soft hover:text-foreground"
+                    className="label-mono text-muted-foreground transition-colors duration-200 ease-soft hover:text-foreground"
                   >
                     {link.label}
                   </a>
@@ -69,7 +69,7 @@ export function Navbar({ brand, links }: NavbarProps) {
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-              className="focus-ring inline-flex size-10 items-center justify-center rounded-sm md:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-sm md:hidden"
             >
               {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
             </button>
@@ -90,7 +90,7 @@ export function Navbar({ brand, links }: NavbarProps) {
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="focus-ring flex items-baseline gap-4 py-5 font-serif text-[32px] leading-none"
+                      className="flex items-baseline gap-4 py-5 font-serif text-[32px] leading-none"
                     >
                       <span className="label-mono text-muted-foreground">
                         {String(i + 1).padStart(2, "0")}

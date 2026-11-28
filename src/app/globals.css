@@ -119,6 +119,19 @@
   /* Easing des transitions (REGLES_DESIGN.md §7) */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Seules animations continues autorisées (REGLES_DESIGN.md §7) */
+  --animate-spin-slow: spin 20s linear infinite; /* badge tournant */
+  --animate-float: float 6s ease-in-out infinite; /* cartes en orbite */
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -4px;
+    }
+  }
+
   /* Échelle de coins plafonnée à 4 px */
   --radius-sm: 2px;
   --radius-md: var(--radius);
@@ -138,18 +151,35 @@
   letter-spacing: 0.08em;
 }
 
-/* Focus visible : anneau 2 px accent, décalé de 2 px (REGLES_DESIGN.md §8) */
-@utility focus-ring {
-  outline: none;
-  &:focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
-  }
+/* Grille de fond (signature, REGLES_DESIGN.md §4) :
+   quadrillage 32 px en mode clair, colonnes verticales en mode sombre.
+   Ce sont des lignes de 1 px dessinées en CSS, pas des dégradés de couleur. */
+/* ⚠️ Pas de règles imbriquées (&, .dark &) dans @utility : le plugin Turbopack
+   de Tailwind 4.3.3 les ignore silencieusement. Utiliser des utilitaires simples. */
+/* Quadrillage « léger » : la couleur des lignes à 50 % */
+@utility bg-grid {
+  --grid-line: color-mix(in srgb, var(--border) 50%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* À combiner avec dark: → class="bg-grid dark:bg-columns" */
+@utility bg-columns {
+  background-image: linear-gradient(to right, var(--border) 1px, transparent 1px);
+  background-size: 25% 100%;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  /* Focus visible sur TOUS les éléments interactifs :
+     anneau 2 px accent, décalé de 2 px (REGLES_DESIGN.md §8) */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
   html {
     @apply font-sans;

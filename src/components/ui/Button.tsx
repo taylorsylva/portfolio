@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 // Boutons conformes à REGLES_DESIGN.md §5 :
 // rectangulaires, coins 2 px, hauteur 48 px, padding 24 px, Inter Tight 500 16 px.
 const buttonVariants = cva(
-  "focus-ring inline-flex items-center justify-center gap-2 font-sans font-medium text-base whitespace-nowrap transition-colors duration-200 ease-soft disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 font-sans font-medium text-base whitespace-nowrap transition-colors duration-200 ease-soft disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {

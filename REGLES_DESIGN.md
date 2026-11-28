@@ -71,7 +71,7 @@ Toutes les couleurs sont des variables CSS (tokens). Aucune autre couleur n'est 
 - **Signature, le halo :** cercle de 3 px en `--accent` derrière la photo du hero (inspiré de Lourve). Réutilisable en petit format comme puce de liste et sur la page 404.
 - **Hero (composition) :** titre centré sur 2 lignes, la 2e en italique (« Je crée, j'expérimente / *et je partage le digital.* »), accroche, 2 boutons, puis portrait noir et blanc centré dans le halo (inspiré de Mindly).
 - **Cartes en orbite :** 3 petites cartes autour du portrait, une par grande compétence (ex. : Web, SEO, UX/UI). Chacune a une icône Lucide, un titre et une ligne de texte. Fond `--surface`, bordure 1 px `--line`, coins 4 px, **aucune ombre**, légère inclinaison (−4° à +4°). Elles sont reliées au halo par des lignes de 1 px en `--line`. Sur mobile, elles passent en ligne sous le portrait, sans inclinaison. Leur contenu vient de l'admin (compétences mises en avant).
-- **Badge tournant :** cercle de 96 px avec le texte « JE CRÉE · J'EXPÉRIMENTE · JE PARTAGE · » en mono 11 px qui tourne autour d'une étoile ou d'un point en `--accent`. Placé en haut à droite du hero, masqué sur mobile.
+- **Badge tournant :** cercle de 96 px avec le texte « JE CRÉE · J'EXPÉRIMENTE · JE PARTAGE · » en mono 9 px (11 px ne tient pas sur un cercle de 96 px : 38 caractères pour ≈ 226 px de circonférence) qui tourne autour d'une étoile ou d'un point en `--accent`. Placé en haut à droite du hero, masqué sur mobile.
 
 ## 6. Images et icônes
 - **Style des images :** photo de profil en noir et blanc, à fort contraste. Captures de projets réelles, en couleur, sans mockup chargé.

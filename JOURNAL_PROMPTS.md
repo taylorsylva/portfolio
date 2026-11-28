@@ -116,6 +116,61 @@ mobile et sur ordinateur.
   - Mobile (375 px) : burger visible, menu plein écran avec liens serif numérotés, Échap ferme le menu et débloque le défilement.
 - **Leçon :** quand un style ne s'applique pas, isoler le problème (CSS compilé à part → OK) montre que la cause est l'outil, pas le code.
 
+## Étape 6a · Section Hero
+- **Ma contribution :** le [R] et le [A] construits avec une méthode (formule « verbe + quoi + où + source du contenu » ; chaque élément de ma section 5 transformé en contrainte vérifiable). Mes choix : boutons « Voir mes projets » / « Télécharger mon CV » (mon public = recruteurs) ; cartes en orbite Web, SEO, UX/UI.
+- **Prompt utilisé :**
+```
+[C] Tu es un développeur front-end senior, expert en Next.js, Tailwind,
+animations CSS accessibles et design éditorial.
+
+[R] Lis REGLES_DESIGN.md et REGLES_PROJET.md. Crée le composant Hero
+(src/components/public/Hero.tsx) et affiche-le en haut de la page
+d'accueil, à la place de la démo. Tout son contenu est passé en props
+(il viendra de l'Admin à l'étape 9) ; pour l'instant, utilise des
+contenus fictifs dans page.tsx.
+
+[E] Composition inspirée de Mindly (titre serif centré, 2e ligne en
+italique, portrait au centre, cartes en orbite) et du halo de Lourve,
+comme décrit dans la section 5 « Hero (composition) » de REGLES_DESIGN.md.
+
+[A]
+- Titre centré sur 2 lignes, la 2e en italique couleur accent :
+  « Je crée, j'expérimente / et je partage le digital. »
+- Sous le titre : une phrase d'accroche et 2 boutons :
+  « Voir mes projets » (principal) et « Télécharger mon CV » (secondaire).
+- Portrait noir et blanc centré dans le halo cobalt (cercle 3 px).
+- 3 cartes en orbite autour du portrait : Web, SEO, UX/UI.
+  Bordure 1 px, coins 4 px, aucune ombre, inclinées de −4° à +4°,
+  reliées au halo par des lignes fines. Sur mobile : en ligne sous
+  le portrait, sans inclinaison.
+- Badge tournant « JE CRÉE · J'EXPÉRIMENTE · JE PARTAGE · » en haut
+  à droite, 1 tour en 20 s, masqué sur mobile.
+- Fond avec quadrillage léger de 32 px en mode clair.
+- Animations désactivées si prefers-reduced-motion.
+- Image optimisée avec next/image et texte alternatif.
+- Ne modifie ni la Navbar, ni le Footer, ni les autres composants.
+
+[T] Un composant Hero.tsx. Les icônes des cartes sont choisies par un
+nom (texte) pour pouvoir être enregistrées en base plus tard.
+
+[E] Si une règle est ambiguë, pose-moi la question. À la fin, explique
+ce que tu as fait et comment le tester sur mobile et sur ordinateur.
+```
+- **Résultat :** composant `Hero` (titre 2 lignes avec italique cobalt, accroche, 2 boutons, portrait N&B dans le halo, 3 cartes en orbite reliées par des lignes fines, badge tournant, quadrillage de fond) + `IconByName` (icônes choisies par leur nom, prêt pour la base de données).
+- **Problèmes :**
+  1. **Classes Tailwind construites dynamiquement** (`` `lg:${c}` ``) : Tailwind ne les détecte pas, car il lit le code comme du texte. Correction : noms de classe écrits en entier.
+  2. **Le texte du badge ne faisait pas le tour du cercle.** Calcul : 38 caractères en 11 px ≈ 310 px, alors que le cercle fait ≈ 226 px. Ma règle était physiquement impossible. Correction : 9 px + `textLength` ; `REGLES_DESIGN.md` mis à jour avec la justification.
+  3. **Le quadrillage et l'anneau de focus n'apparaissaient pas.** Cause en 2 temps : (a) le plugin Turbopack de Tailwind 4.3.3 ignorait les règles imbriquées (`.dark &`, `&:focus-visible`) dans `@utility` ; (b) il gardait en cache l'ancienne version de `globals.css`. Diagnostic : comparaison avec le CLI Tailwind 4.3.5, qui générait bien les règles. Correction : règles à plat, focus visible déplacé dans `@layer base`, mise à jour vers Tailwind 4.3.5.
+  4. **Quadrillage trop marqué** par rapport à ma règle (« léger ») → lignes à 50 % d'opacité.
+  5. ESLint a refusé la création de composant pendant le rendu (`const Icon = getIcon(...)`) → remplacé par `IconByName`.
+- **Vérification :**
+  - `tsc` et `lint` sans erreur.
+  - Ordinateur (1280 px) : composition conforme à la maquette Mindly / Lourve ; quadrillage visible et léger.
+  - Mode sombre : colonnes verticales façon Lourve, boutons inversés lisibles.
+  - Clavier : Tab → anneau cobalt de 2 px, décalé de 2 px.
+  - Mobile (375 px) : badge masqué, cartes empilées sans inclinaison, aucun débordement horizontal.
+- **Leçon :** une règle de design doit être réaliste. Le calcul de la circonférence a prouvé que « 11 px » était impossible, donc on corrige la règle ET on écrit pourquoi.
+
 ---
 
 ## Mes 5 échecs analysés

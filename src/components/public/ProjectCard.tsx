@@ -50,7 +50,7 @@ export function ProjectCard({
           {/* Le lien couvre toute la carte (after:absolute) pour un clic facile */}
           <Link
             href={`/projets/${slug}`}
-            className="focus-ring after:absolute after:inset-0 after:content-['']"
+            className="after:absolute after:inset-0 after:content-['']"
           >
             {title}
           </Link>
@@ -77,7 +77,7 @@ export function ProjectCard({
                 href={demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring label-mono inline-flex items-center gap-1 text-foreground hover:text-accent"
+                className="label-mono inline-flex items-center gap-1 text-foreground hover:text-accent"
               >
                 Démo <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 <span className="sr-only">(nouvel onglet)</span>
@@ -88,7 +88,7 @@ export function ProjectCard({
                 href={codeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring label-mono inline-flex items-center gap-1 text-foreground hover:text-accent"
+                className="label-mono inline-flex items-center gap-1 text-foreground hover:text-accent"
               >
                 Code <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 <span className="sr-only">(nouvel onglet)</span>

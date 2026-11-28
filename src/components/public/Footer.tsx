@@ -20,7 +20,7 @@ export function Footer({ ctaTitle, ctaHref, ctaLabel, socials, copyright }: Foot
         <p className="font-serif text-[44px] leading-none md:text-[72px]">{ctaTitle}</p>
         <a
           href={ctaHref}
-          className="focus-ring mt-6 inline-flex items-center gap-2 text-lg underline decoration-accent decoration-1 underline-offset-4 hover:decoration-2"
+          className="mt-6 inline-flex items-center gap-2 text-lg underline decoration-accent decoration-1 underline-offset-4 hover:decoration-2"
         >
           {ctaLabel} <ArrowUpRight className="size-4" aria-hidden="true" />
         </a>
@@ -33,7 +33,7 @@ export function Footer({ ctaTitle, ctaHref, ctaLabel, socials, copyright }: Foot
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ring label-mono text-muted-foreground transition-colors duration-200 ease-soft hover:text-foreground"
+                  className="label-mono text-muted-foreground transition-colors duration-200 ease-soft hover:text-foreground"
                 >
                   {s.label}
                   <span className="sr-only"> (nouvel onglet)</span>
