@@ -24,3 +24,7 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Divers
+*.pem
+/coverage

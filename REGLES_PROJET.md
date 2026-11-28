@@ -6,7 +6,7 @@
 ## 1. Stack technique
 | Domaine | Technologie | Rôle |
 |---|---|---|
-| Framework | Next.js 15 (App Router) + TypeScript (mode `strict`) | Pages publiques, admin, Server Actions |
+| Framework | Next.js 16 (App Router, Turbopack) + TypeScript (mode `strict`) | Pages publiques, admin, Server Actions. ⚠️ Version récente : lire `AGENTS.md` et `node_modules/next/dist/docs/` avant d'écrire du code Next.js |
 | Style | Tailwind CSS v4 | Tokens de `REGLES_DESIGN.md` en variables CSS |
 | Composants | shadcn/ui (personnalisé aux règles de design) | Boutons, formulaires, tableaux, dialogues |
 | Validation | Zod | Schémas partagés client + serveur |
@@ -54,7 +54,19 @@ portfolio/
 - **Composants :** composants serveur par défaut. `"use client"` uniquement s'il y a de l'interactivité, et le plus bas possible dans l'arbre.
 - **Langue :** code (variables, fonctions, composants) en **anglais** ; commentaires, textes d'interface et messages de commit en **français**.
 - **Noms des tables en base :** en français et en `snake_case`, comme dans le cahier des charges (`profil`, `competences`, `projets`, `experiences`, `liens_sociaux`, `messages`, `apparence`, `seo`).
-- **Styles :** uniquement des classes Tailwind qui utilisent les tokens (`bg-bg`, `text-accent`…), jamais de couleur en dur ni de `style={{}}` pour les couleurs.
+- **Styles :** uniquement des classes Tailwind qui utilisent les tokens définis dans `src/app/globals.css`, jamais de couleur en dur (`bg-zinc-50`, `#fff`…) ni de `style={{}}` pour les couleurs.
+
+  | Token REGLES_DESIGN.md | Classe Tailwind |
+  |---|---|
+  | Fond principal | `bg-background` |
+  | Surface / cartes | `bg-card` |
+  | Texte principal | `text-foreground` |
+  | Texte secondaire | `text-muted-foreground` |
+  | Lignes, bordures | `border-border` |
+  | Bouton plein | `bg-primary text-primary-foreground` |
+  | Accent cobalt | `text-accent`, `bg-accent`, `ring-ring` |
+  | Succès / Erreur / Avertissement | `text-success`, `text-destructive`, `text-warning` |
+  | Polices | `font-serif` (titres), `font-sans` (texte), `font-mono` (étiquettes) |
 - **Lecture des données :** dans les composants serveur. **Écriture :** uniquement via des Server Actions.
 - **Commits :** un commit par étape validée, au format `type: description` en français.
   Types : `feat` (fonctionnalité), `fix` (correction), `style` (design), `docs`, `chore` (config), `refactor`.
