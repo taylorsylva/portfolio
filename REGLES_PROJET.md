@@ -36,8 +36,10 @@ portfolio/
     │   │   └── (protected)/ toutes les pages de l'admin (une par module)
     │   ├── not-found.tsx    page 404
     │   └── layout.tsx
+    ├── fonts/               polices auto-hébergées (woff2), chargées par next/font/local
     ├── components/
-    │   ├── ui/              composants shadcn/ui
+    │   ├── ThemeToggle.tsx  bouton clair/sombre
+    │   ├── ui/              composants génériques (Button, Container, shadcn/ui)
     │   ├── public/          sections du site (Hero, About, Skills…)
     │   └── admin/           composants de l'admin
     ├── lib/

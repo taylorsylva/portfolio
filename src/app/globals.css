@@ -1,4 +1,6 @@
-@import "tailwindcss";
+/* source("../..") : Tailwind cherche les classes à partir de la racine du projet,
+   quel que soit le dossier depuis lequel le serveur est lancé */
+@import "tailwindcss" source("../..");
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -114,6 +116,9 @@
   --font-mono: var(--font-jetbrains-mono);
   --font-heading: var(--font-instrument-serif);
 
+  /* Easing des transitions (REGLES_DESIGN.md §7) */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Échelle de coins plafonnée à 4 px */
   --radius-sm: 2px;
   --radius-md: var(--radius);
@@ -122,6 +127,24 @@
   --radius-2xl: var(--radius);
   --radius-3xl: var(--radius);
   --radius-4xl: var(--radius);
+}
+
+/* Étiquette mono : surtitres, dates, tags, liens de navigation (REGLES_DESIGN.md §3) */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Focus visible : anneau 2 px accent, décalé de 2 px (REGLES_DESIGN.md §8) */
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
 @layer base {

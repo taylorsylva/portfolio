@@ -74,6 +74,48 @@ Quand tu as fini, explique-moi ce que tu as changé et comment le tester.
 - **Vérification :** `npm run lint` et `npm run build` sans erreur ; dans le navigateur, fond `rgb(243,242,238)` = #F3F2EE, texte #0E0E0E ; avec `.dark` : fond #0A0A0B, accent #5B7FFF ; les 5 variantes de polices sont chargées.
 - **Leçon :** citer les sections précises des fichiers de règles et donner des critères vérifiables (codes couleur) rend le prompt beaucoup plus fiable.
 
+## Étape 5 · Composants de base (méthode CREATE)
+- **Méthode :** CREATE = Character (rôle), Request (demande), Examples (exemples), Adjustments (contraintes), Type of output (format), Extras (bonus).
+- **Ma contribution :** j'ai écrit le [E] Examples : les liens de navigation en monospace, comme sur Origin's Concept.
+- **Prompt utilisé :**
+```
+[C] Tu es un développeur front-end senior, expert en Next.js, Tailwind
+et design systems accessibles.
+
+[R] Lis REGLES_DESIGN.md et REGLES_PROJET.md. Crée les composants de base
+du site : Button (principal, secondaire, texte), ProjectCard, Container,
+Navbar et Footer.
+
+[E] Les liens de navigation sont en monospace, comme sur originsconcept.com.
+Inspire-toi aussi de ses boutons rectangulaires et suis exactement la
+section 5 de REGLES_DESIGN.md (tailles, états, coins).
+
+[A] Utilise uniquement les classes Tailwind du tableau de REGLES_PROJET.md.
+Coins de 4 px maximum, aucune ombre. Navbar fixe avec menu burger sur
+mobile et bouton clair/sombre. Accessibilité : focus visible, navigation
+au clavier, aria-label sur les boutons-icônes. Les textes sont passés en
+props (pas de contenu en dur). Ne crée aucune section de page.
+
+[T] Un fichier par composant dans src/components/. Remplace la page de
+test par une page de démonstration qui affiche chaque composant dans
+tous ses états.
+
+[E] Si une règle de design est ambiguë, pose-moi la question avant de
+coder. À la fin, explique ce que tu as fait et comment le tester sur
+mobile et sur ordinateur.
+```
+- **Résultat :** composants `Button` (3 variantes + liens + désactivé), `Container`, `ProjectCard`, `Navbar` (liens en mono, menu burger plein écran, Échap pour fermer), `ThemeToggle` (clair/sombre mémorisé), `Footer`, plus une page de démonstration.
+- **Problèmes (bons candidats pour les « 5 échecs analysés ») :**
+  1. **Les liens n'étaient pas en monospace.** Mes utilitaires CSS `label-mono` et `focus-ring` n'étaient pas générés. Diagnostic : j'ai compilé le CSS à part avec le CLI Tailwind (les règles y étaient), puis j'ai lu le code du plugin Tailwind pour Turbopack. Il cherche les classes depuis le dossier où le serveur est lancé (`process.cwd()`), donc `BioLink` au lieu de `portfolio`. Correction : `@import "tailwindcss" source("../..")` dans `globals.css`.
+  2. **Encore l'erreur des polices Google** (téléchargement expiré) après le vidage du cache. Correction définitive : polices **auto-hébergées** dans `src/fonts` avec `next/font/local` (licence OFL). Bonus : plus rapide et aucun appel à Google pour les visiteurs.
+  3. **`next-themes` causait une erreur dans la console** (« Encountered a script tag… », incompatibilité avec React 19). Remplacé par un mini-script dans `layout.tsx` + `ThemeToggle`. Une dépendance de moins.
+- **Vérification :**
+  - `tsc`, `lint` et `build` sans erreur ; console vide après rechargement.
+  - Mesures dans le navigateur : liens de navigation en JetBrains Mono, majuscules, interlettrage 0,96 px (0,08em) ; boutons de 48 px avec coins de 2 px ; cartes avec coins de 4 px et sans ombre.
+  - Mode sombre : bascule OK et **mémorisé** après rechargement.
+  - Mobile (375 px) : burger visible, menu plein écran avec liens serif numérotés, Échap ferme le menu et débloque le défilement.
+- **Leçon :** quand un style ne s'applique pas, isoler le problème (CSS compilé à part → OK) montre que la cause est l'outil, pas le code.
+
 ---
 
 ## Mes 5 échecs analysés
