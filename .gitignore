@@ -1,0 +1,26 @@
+# Dépendances
+node_modules/
+
+# Build Next.js
+.next/
+out/
+build/
+
+# Secrets : ne JAMAIS commiter
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
